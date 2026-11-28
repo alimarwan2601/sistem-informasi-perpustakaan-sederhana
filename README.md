@@ -1,58 +1,226 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Perpustakaan Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi berbasis web untuk mengelola data perpustakaan, mulai dari data buku, kategori, anggota, pengguna, hingga transaksi peminjaman dan pengembalian buku.
 
-## About Laravel
+Project ini dibuat sebagai tugas akhir mata kuliah Pengantar Web Framework dengan menggunakan Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Deskripsi Project
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sistem Informasi Perpustakaan Sederhana merupakan aplikasi yang dirancang untuk membantu proses pengelolaan perpustakaan secara lebih terstruktur dan efisien.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Aplikasi ini menyediakan fitur pengelolaan data buku, kategori buku, anggota perpustakaan, pengguna, serta transaksi peminjaman dan pengembalian buku. Sistem juga dilengkapi dengan autentikasi dan pembagian hak akses berdasarkan role pengguna, yaitu Admin dan Petugas.
 
-## Learning Laravel
+## ✨ Fitur Aplikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Autentikasi
+- Login pengguna
+- Logout pengguna
+- Pembagian hak akses berdasarkan role
+- Admin dan Petugas memiliki akses sesuai dengan perannya
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Dashboard
+- Menampilkan jumlah buku
+- Menampilkan total stok buku
+- Menampilkan jumlah anggota perpustakaan
+- Menampilkan jumlah peminjaman aktif
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 3. Manajemen Pengguna
+- Menampilkan data pengguna
+- Menambahkan pengguna baru
+- Mengubah data pengguna
+- Menghapus pengguna
+- Mengatur role pengguna
 
-## Agentic Development
+### 4. Manajemen Kategori
+- Menampilkan data kategori
+- Menambahkan kategori buku
+- Mengubah kategori buku
+- Menghapus kategori buku
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 5. Manajemen Buku
+- Menampilkan data buku
+- Menambahkan buku baru
+- Melihat detail buku
+- Mengubah data buku
+- Menghapus data buku
+- Pencarian buku
+
+### 6. Manajemen Anggota
+- Menampilkan data anggota
+- Menambahkan anggota baru
+- Melihat detail anggota
+- Mengubah data anggota
+- Menghapus data anggota
+
+### 7. Transaksi Peminjaman
+- Membuat transaksi peminjaman buku
+- Memilih anggota perpustakaan
+- Memilih buku yang dipinjam
+- Menentukan tanggal peminjaman
+- Menentukan tanggal jatuh tempo
+- Mengurangi stok buku saat peminjaman
+
+### 8. Transaksi Pengembalian
+- Mengelola pengembalian buku
+- Mencatat tanggal pengembalian
+- Mengubah status peminjaman menjadi dikembalikan
+- Menambah stok buku setelah pengembalian
+
+## 🛠️ Teknologi yang Digunakan
+
+- **Framework:** Laravel 13
+- **Bahasa Pemrograman:** PHP
+- **Database:** MySQL
+- **Frontend:** HTML, CSS, Blade Template
+- **Local Development:** Laragon
+- **Version Control:** Git dan GitHub
+
+## 📋 Persyaratan
+
+Pastikan perangkat sudah memiliki:
+
+- PHP sesuai persyaratan Laravel 13
+- Composer
+- MySQL atau MariaDB
+- Laragon atau lingkungan server lokal lainnya
+- Git
+
+## 🚀 Instalasi dan Menjalankan Project
+
+### 1. Clone Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/alimarwan2601/sistem-informasi-perpustakaan-sederhana.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Masuk ke Folder Project
 
-## Contributing
+```bash
+cd sistem-informasi-perpustakaan-sederhana
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Install Dependencies
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Buat File Environment
 
-## Security Vulnerabilities
+Untuk Windows:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+copy .env.example .env
+```
 
-## License
+### 5. Konfigurasi Database
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Buat database baru melalui phpMyAdmin atau MySQL dengan nama:
+
+```text
+sistem-informasi-perpustakaan-sederhana
+```
+
+Kemudian sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_CONNECTION= sesuaikan
+DB_HOST=
+DB_PORT= sesuaikan
+DB_DATABASE= sesuaikan      
+DB_USERNAME= sesuaikan
+DB_PASSWORD=
+```
+
+Sesuaikan username dan password database dengan konfigurasi MySQL di perangkat masing-masing.
+
+### 6. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+### 8. Jalankan Seeder
+
+```bash
+php artisan db:seed
+```
+
+Seeder digunakan untuk membuat data awal yang diperlukan oleh aplikasi, termasuk akun demo apabila sudah dikonfigurasi pada seeder.
+
+### 9. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## 🔐 Akun Demo
+
+Gunakan akun berikut untuk mencoba aplikasi:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@perpustakaan.test | Admin12345 |
+| Petugas | petugas@perpustakaan.test | Petugas12345 |
+
+Akun demo digunakan untuk keperluan pengujian dan demonstrasi aplikasi.
+
+## 🗄️ Database
+
+Aplikasi menggunakan database MySQL dengan beberapa tabel utama:
+
+| Tabel | Fungsi |
+|---|---|
+| users | Menyimpan data pengguna dan role |
+| categories | Menyimpan data kategori buku |
+| books | Menyimpan data buku dan stok |
+| members | Menyimpan data anggota perpustakaan |
+| borrowings | Menyimpan data transaksi peminjaman |
+| borrowing_details | Menyimpan detail buku pada transaksi peminjaman |
+
+## 📸 Screenshots
+
+### Login
+![Halaman Login](docs/screenshots/login.png)
+
+### Dashboard
+![Halaman Dashboard](docs/screenshots/dashboard.png)
+
+### Data Buku
+![Halaman Data Buku](docs/screenshots/books.png)
+
+### Data Kategori
+![Halaman Data Kategori](docs/screenshots/categories.png)
+
+### Data Anggota
+![Halaman Data Anggota](docs/screenshots/members.png)
+
+### Transaksi Peminjaman
+![Halaman Peminjaman](docs/screenshots/borrowings.png)
+![Halaman Pengembalian](dosc/screenshots/pengembalian.png)
+
+## 👥 Anggota Kelompok
+
+- Muhamad Ali Marwan Hanan | 2410631250058
+- Nasywa Salsabila         | 2410631250022
+- Nabila Indriyani         | 2410631250023
+
+## 📚 Mata Kuliah
+
+Pengantar Web Framework
+
+## 📄 Lisensi
+
+Project ini dibuat untuk keperluan akademik dan pembelajaran pengembangan aplikasi web menggunakan Laravel.

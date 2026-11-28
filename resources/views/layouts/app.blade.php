@@ -171,6 +171,218 @@
             font-size: 13px;
         }
 
+        /* GENERAL PAGE */
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p,
+        .section-heading p {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .section-heading {
+            margin: 22px 0 12px;
+        }
+
+        /* TABLE */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 650px;
+        }
+
+        .data-table th {
+            background: #f1f5f9;
+            color: #334155;
+            text-align: left;
+            padding: 13px 12px;
+            font-size: 14px;
+        }
+
+        .data-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label,
+        .content-card label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-control:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        /* ALERT */
+        .alert {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert ul {
+            margin: 8px 0 0 20px;
+        }
+
+        /* STATUS */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-borrowed {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .empty-state {
+            padding: 25px !important;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .pagination-wrapper {
+            margin-top: 20px;
+        }
+
+        /* FIX TOMBOL PAGINATION LARAVEL */
+        .pagination-wrapper nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pagination-wrapper nav > div:first-child {
+            display: none;
+        }
+
+        .pagination-wrapper nav > div:last-child {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pagination-wrapper nav a,
+        .pagination-wrapper nav span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .pagination-wrapper nav svg {
+            width: 16px !important;
+            height: 16px !important;
+            max-width: 16px !important;
+            max-height: 16px !important;
+        }
+
+
+
         /* RESPONSIVE */
         @media (max-width: 1000px) {
             .stats-grid {
@@ -235,8 +447,14 @@
 
         <p class="menu-title">Transaksi</p>
 
-        <a href="{{ route('borrowings.index') }}">Peminjaman Buku</a>
-        <a href="{{ route('borrowings.index') }}">Pengembalian Buku</a>
+        <a href="{{ route('borrowings.index') }}"
+            class="{{ request()->routeIs('borrowings.index', 'borrowings.create', 'borrowings.show') ? 'active' : '' }}">
+            Peminjaman Buku
+        </a>
+        <a href="{{ route('borrowings.returns') }}"
+            class="{{ request()->routeIs('borrowings.returns') ? 'active' : '' }}">
+            Pengembalian Buku
+        </a>
 
     </aside>
 

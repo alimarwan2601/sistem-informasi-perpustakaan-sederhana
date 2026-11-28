@@ -35,7 +35,7 @@ class MemberController extends Controller
             'name' => 'required|string|max:255',
             'gender' => 'nullable|in:Laki-laki,Perempuan',
             'address' => 'nullable|string',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'nullable|digits_between:1,20',
             'email' => 'nullable|email|max:255|unique:members,email',
         ]);
 
@@ -67,7 +67,7 @@ class MemberController extends Controller
             'name' => 'required|string|max:255',
             'gender' => 'nullable|in:Laki-laki,Perempuan',
             'address' => 'nullable|string',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'nullable|digits_between:1,20',
             'email' => [
                 'nullable',
                 'email',
