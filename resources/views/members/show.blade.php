@@ -1,4 +1,4 @@
-show
+
 
 @extends('layouts.app')
 

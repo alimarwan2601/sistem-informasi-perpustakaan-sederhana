@@ -41,6 +41,9 @@ Route::middleware('auth')->group(function () {
     Route::post( '/borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])   
         ->name('borrowings.return');
 
+    Route::get('/returns', [BorrowingController::class, 'returns'])
+        ->name('borrowings.returns');
+
     // Khusus admin
     Route::middleware('role:admin')->group(function () {
     Route::resource('users', UserController::class)
@@ -49,7 +52,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
 
     // Route pengujian role admin.
     Route::get('/admin-area', function () {

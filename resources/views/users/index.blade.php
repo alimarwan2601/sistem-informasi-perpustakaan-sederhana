@@ -66,11 +66,13 @@
                         </td>
 
                         <td style="padding:12px; white-space:nowrap;">
-                            <a href="{{ route('users.edit', $user) }}">Edit</a>
+                            <a href="{{ route('users.edit', $user) }}"
+                                class="btn btn-primary">
+                                Edit
+                            </a>
 
                             @if ($user->id !== auth()->id())
-                                |
-
+                                
                                 <form action="{{ route('users.destroy', $user) }}"
                                       method="POST"
                                       style="display:inline;"
@@ -80,7 +82,8 @@
                                     @method('DELETE')
 
                                     <button type="submit"
-                                            style="background:none; border:none; color:#dc2626; cursor:pointer;">
+                                            class="btn btn-danger">
+
                                         Hapus
                                     </button>
                                 </form>

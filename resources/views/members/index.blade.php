@@ -74,8 +74,15 @@
                         <td style="padding:12px;">{{ $member->email ?? '-' }}</td>
 
                         <td style="padding:12px; white-space:nowrap;">
-                            <a href="{{ route('members.show', $member) }}">Detail</a> |
-                            <a href="{{ route('members.edit', $member) }}">Edit</a> |
+                            <a href="{{ route('members.show', $member) }}"
+                                class="btn btn-primary btn-small">
+                                Detail
+                            </a> 
+
+                            <a href="{{ route('members.edit', $member) }}"
+                                class="btn btn-primary btn-small">
+                                Edit
+                            </a> 
 
                             <form action="{{ route('members.destroy', $member) }}"
                                   method="POST"
@@ -85,7 +92,7 @@
                                 @method('DELETE')
 
                                 <button type="submit"
-                                        style="background:none; border:none; color:#dc2626; cursor:pointer;">
+                                        class="btn btn-danger btn-small">
                                     Hapus
                                 </button>
                             </form>

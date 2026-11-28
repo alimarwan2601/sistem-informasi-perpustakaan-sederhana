@@ -90,9 +90,15 @@
                         </td>
 
                         <td style="padding: 12px; white-space: nowrap;">
-                            <a href="{{ route('books.show', $book) }}">Detail</a> |
+                            <a href="{{ route('books.show', $book) }}"
+                                class="btn btn-primary btn-small">
+                                Detail
+                            </a> 
 
-                            <a href="{{ route('books.edit', $book) }}">Edit</a> |
+                            <a href="{{ route('books.edit', $book) }}"
+                                class="btn btn-primary btn-small">
+                                Edit
+                            </a> 
 
                             <form action="{{ route('books.destroy', $book) }}"
                                   method="POST"
@@ -102,7 +108,7 @@
                                 @method('DELETE')
 
                                 <button type="submit"
-                                        style="background: none; border: none; color: #dc2626; cursor: pointer;">
+                                        class="btn btn-danger btn-small">
                                     Hapus
                                 </button>
                             </form>
@@ -119,7 +125,7 @@
         </table>
     </div>
 
-    <div style="margin-top: 20px;">
+    <div class="pagination-wrapper">
         {{ $books->links() }}
     </div>
 

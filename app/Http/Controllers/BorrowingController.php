@@ -28,30 +28,41 @@ class BorrowingController extends Controller
         return view('borrowings.create', compact('members', 'books'));
     }
 
+
     public function store(Request $request)
     {
         $validated = $request->validate([
             'member_id' => 'required|exists:members,id',
-            'books' => 'required|array|min:1',
-            'books.*' => 'required|integer|min:0',
+            'selected_books' => 'required|array|min:1',
+            'selected_books.*' => 'required|integer|distinct|exists:books,id',
+            'books' => 'required|array',
+            'books.*' => 'nullable|integer|min:1',
+        ], [
+            'selected_books.required' => 'Pilih minimal satu buku untuk dipinjam.',
+            'selected_books.min' => 'Pilih minimal satu buku untuk dipinjam.',
         ]);
 
-        $selectedBooks = array_filter(
-            $validated['books'],
-            fn ($quantity) => (int) $quantity > 0
-        );
+        $selectedBooks = [];
 
-        if (empty($selectedBooks)) {
-            return back()->withInput()->withErrors([
-                'books' => 'Pilih minimal satu buku untuk dipinjam.',
-            ]);
+        foreach ($validated['selected_books'] as $bookId) {
+            $quantity = (int) ($validated['books'][$bookId] ?? 0);
+
+            if ($quantity < 1) {
+                throw ValidationException::withMessages([
+                    'books' => 'Jumlah buku yang dipilih minimal 1.',
+                ]);
+            }
+
+            $selectedBooks[$bookId] = $quantity;
         }
 
         $borrowing = DB::transaction(function () use ($validated, $selectedBooks) {
+            $today = now()->toDateString();
+
             $borrowing = Borrowing::create([
                 'user_id' => auth()->id(),
                 'member_id' => $validated['member_id'],
-                'borrowed_at' => now()->toDateString(),
+                'borrowed_at' => $today,
                 'due_date' => now()->addDays(7)->toDateString(),
                 'status' => 'borrowed',
             ]);
@@ -60,7 +71,7 @@ class BorrowingController extends Controller
             sort($bookIds);
 
             foreach ($bookIds as $bookId) {
-                $quantity = (int) $selectedBooks[$bookId];
+                $quantity = $selectedBooks[$bookId];
 
                 $book = Book::whereKey($bookId)
                     ->lockForUpdate()
@@ -92,6 +103,7 @@ class BorrowingController extends Controller
         return redirect()->route('borrowings.show', $borrowing)
             ->with('success', 'Transaksi peminjaman berhasil disimpan.');
     }
+
 
     public function show(Borrowing $borrowing)
     {
@@ -138,4 +150,15 @@ class BorrowingController extends Controller
         return redirect()->route('borrowings.show', $borrowing)
             ->with('success', 'Buku berhasil dikembalikan dan stok telah diperbarui.');
     }
+
+    public function returns()
+    {
+        $borrowings = Borrowing::with(['user', 'member'])
+            ->where('status', 'borrowed')
+            ->latest()
+            ->paginate(10);
+
+        return view('borrowings.returns', compact('borrowings'));
+    }
+
 }

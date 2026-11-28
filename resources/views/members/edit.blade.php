@@ -1,4 +1,4 @@
-edit 
+
 
 @extends('layouts.app')
 
@@ -68,9 +68,14 @@ edit
 
         <div style="margin-bottom:15px;">
             <label>Nomor Telepon</label>
-            <input type="text" name="phone"
-                   value="{{ old('phone', $member->phone) }}"
-                   style="display:block; width:100%; padding:10px; margin-top:5px;">
+            <input 
+                type="text" name="phone"
+                value="{{ old('phone', $member->phone) }}"
+                placeholder="Masukkan nomor telepon"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                style="display:block; width:100%; padding:10px; margin-top:5px;">
 
             @error('phone')
                 <small style="color:red;">{{ $message }}</small>

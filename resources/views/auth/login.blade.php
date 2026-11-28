@@ -56,7 +56,7 @@
             border: 1px solid #cbd5e1;
             border-radius: 7px;
         }
-
+        
         .remember {
             display: flex;
             align-items: center;
@@ -136,11 +136,6 @@
                 placeholder="Masukkan password"
                 required
             >
-
-            <div class="remember">
-                <input type="checkbox" name="remember" id="remember" value="1">
-                <label for="remember">Ingat saya</label>
-            </div>
 
             <button type="submit">Login</button>
         </form>

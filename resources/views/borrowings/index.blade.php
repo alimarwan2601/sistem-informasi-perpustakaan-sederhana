@@ -66,7 +66,13 @@
                     </td>
 
                     <td style="padding:12px;">
-                        <a href="{{ route('borrowings.show', $borrowing) }}">
+                        <a href="{{ route('borrowings.show', $borrowing) }}"
+                            style="display:inline-block;
+                                background:#2563eb; 
+                                color:white; 
+                                padding:8px 12px; 
+                                border-radius:6px; 
+                                text-decoration:none;">
                             Detail
                         </a>
                     </td>
