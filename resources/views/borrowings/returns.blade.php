@@ -41,9 +41,28 @@
                         <td>{{ $borrowing->borrowed_at->format('d-m-Y') }}</td>
                         <td>{{ $borrowing->due_date->format('d-m-Y') }}</td>
                         <td>
-                            <span class="status-badge status-borrowed">
-                                Belum Dikembalikan
-                            </span>
+                            @php
+                                $today = now()->startOfDay();
+                                $dueDate = \Carbon\Carbon::parse($borrowing->due_date)->startOfDay();
+                            @endphp
+
+                            @if ($dueDate->lt($today))
+                                @php
+                                    $lateDays = (int) $dueDate->diffInDays($today);
+                                @endphp
+
+                                <span style="display:inline-block; background:#fee2e2; color:#991b1b; padding:6px 10px; border-radius:6px; font-size:13px;">
+                                    Belum Dikembalikan
+                                </span>
+
+                                <div style="margin-top:6px; color:#dc2626; font-size:13px; font-weight:600;">
+                                    Terlambat {{ $lateDays }} hari
+                                </div>
+                            @else
+                                <span class="status-badge status-borrowed">
+                                    Belum Dikembalikan
+                                </span>
+                            @endif
                         </td>
                         <td>
                             <a href="{{ route('borrowings.show', $borrowing) }}"

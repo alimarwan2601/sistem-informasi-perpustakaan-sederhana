@@ -64,6 +64,54 @@
             </td>
         </tr>
 
+        @php
+            $dueDate = \Carbon\Carbon::parse($borrowing->due_date)->startOfDay();
+            $today = now()->startOfDay();
+            $returnedDate = $borrowing->returned_at
+                ? \Carbon\Carbon::parse($borrowing->returned_at)->startOfDay()
+                : null;
+        @endphp
+
+        <tr>
+            <th style="text-align:left; padding:12px;">
+                Keterangan Keterlambatan
+            </th>
+
+            <td style="padding:12px;">
+                @if ($borrowing->status === 'returned')
+                    @if ($returnedDate && $returnedDate->gt($dueDate))
+                        @php
+                            $lateDays = (int) $dueDate->diffInDays($returnedDate);
+                        @endphp
+
+                        <span style="background:#fee2e2; color:#991b1b; padding:6px 10px; border-radius:6px;">
+                            Dikembalikan terlambat {{ $lateDays }} hari
+                        </span>
+                    @else
+                        <span style="background:#dcfce7; color:#166534; padding:6px 10px; border-radius:6px;">
+                            Dikembalikan tepat waktu
+                        </span>
+                    @endif
+
+                @elseif ($borrowing->status === 'borrowed')
+                    @if ($today->gt($dueDate))
+                        @php
+                            $lateDays = (int) $dueDate->diffInDays($today);
+                        @endphp
+
+                        <span style="background:#fee2e2; color:#991b1b; padding:6px 10px; border-radius:6px;">
+                            Terlambat {{ $lateDays }} hari
+                        </span>
+                    @else
+                        <span style="background:#dbeafe; color:#1d4ed8; padding:6px 10px; border-radius:6px;">
+                            Belum terlambat
+                        </span>
+                    @endif
+                @endif
+            </td>
+        </tr>
+
+
     </table>
 
     <h3>Daftar Buku yang Dipinjam</h3>
