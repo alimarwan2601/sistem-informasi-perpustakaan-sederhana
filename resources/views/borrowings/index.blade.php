@@ -62,7 +62,33 @@
                     </td>
 
                     <td style="padding:12px;">
-                        {{ ucfirst($borrowing->status) }}
+                        @php
+                            $today = now()->startOfDay();
+                            $dueDate = \Carbon\Carbon::parse($borrowing->due_date)->startOfDay();
+                        @endphp
+
+                        @if ($borrowing->status === 'returned')
+                            <span style="background:#dcfce7; color:#166534; padding:6px 10px; border-radius:6px; font-size:13px;">
+                                Dikembalikan
+                            </span>
+
+                        @elseif ($borrowing->status === 'borrowed' && $dueDate->lt($today))
+                            @php
+                                $lateDays = (int) $dueDate->diffInDays($today);
+                            @endphp
+
+                            <span style="background:#fee2e2; color:#991b1b; padding:6px 10px; border-radius:6px; font-size:13px;">
+                                Terlambat {{ $lateDays }} hari
+                            </span>
+
+                        @elseif ($borrowing->status === 'borrowed')
+                            <span style="background:#dbeafe; color:#1d4ed8; padding:6px 10px; border-radius:6px; font-size:13px;">
+                                Dipinjam
+                            </span>
+
+                        @else
+                            {{ ucfirst($borrowing->status) }}
+                        @endif
                     </td>
 
                     <td style="padding:12px;">
