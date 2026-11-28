@@ -211,7 +211,7 @@ Aplikasi menggunakan database MySQL dengan beberapa tabel utama:
 ![Halaman Peminjaman](docs/screenshots/borrowings.png)
 
 ### Halaman Pengembalian
-![Halaman Pengembalian](dosc/screenshots/pengembalian.png)
+![Halaman Pengembalian](docs/screenshots/return.png)
 
 ## 👥 Anggota Kelompok
 
