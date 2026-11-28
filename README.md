@@ -209,6 +209,8 @@ Aplikasi menggunakan database MySQL dengan beberapa tabel utama:
 
 ### Transaksi Peminjaman
 ![Halaman Peminjaman](docs/screenshots/borrowings.png)
+
+### Halaman Pengembalian
 ![Halaman Pengembalian](dosc/screenshots/pengembalian.png)
 
 ## 👥 Anggota Kelompok
