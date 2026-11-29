@@ -2,7 +2,7 @@
 
 Aplikasi berbasis web untuk mengelola data perpustakaan, mulai dari data buku, kategori, anggota, pengguna, hingga transaksi peminjaman dan pengembalian buku.
 
-Project ini dibuat sebagai tugas akhir mata kuliah Pengantar Web Framework dengan menggunakan Laravel.
+Project ini dibuat sebagai tugas akhir mata kuliah Pemrograman Web Framework dengan menggunakan Laravel.
 
 ## 📌 Deskripsi Project
 
@@ -221,7 +221,7 @@ Aplikasi menggunakan database MySQL dengan beberapa tabel utama:
 
 ## 📚 Mata Kuliah
 
-Pengantar Web Framework
+Pemrograman Web Framework
 
 ## 📄 Lisensi
 
