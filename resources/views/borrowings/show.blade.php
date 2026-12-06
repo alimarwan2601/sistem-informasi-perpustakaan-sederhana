@@ -166,4 +166,10 @@
 
 </div>
 
+    @if (session('success'))
+    <script>
+        sessionStorage.removeItem('perpustakaan_selected_books');
+    </script>
+    @endif
+
 @endsection

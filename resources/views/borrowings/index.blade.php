@@ -113,7 +113,7 @@
         </tbody>
     </table>
 
-    <div style="margin-top:20px;">
+    <div class="pagination-wrapper">
         {{ $borrowings->links() }}
     </div>
 
