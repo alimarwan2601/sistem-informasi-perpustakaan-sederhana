@@ -109,7 +109,7 @@
         </table>
     </div>
 
-    <div style="margin-top:20px;">
+    <div class="pagination-wrapper">
         {{ $members->links() }}
     </div>
 

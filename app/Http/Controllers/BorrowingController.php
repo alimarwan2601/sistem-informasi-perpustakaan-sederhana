@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+
 class BorrowingController extends Controller
 {
     public function index()
@@ -20,10 +21,24 @@ class BorrowingController extends Controller
         return view('borrowings.index', compact('borrowings'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $members = Member::orderBy('name')->get();
-        $books = Book::where('stock', '>', 0)->orderBy('title')->get();
+    $members = Member::orderBy('name')->get();
+
+    $books = Book::with('category')
+        ->where('stock', '>', 0)
+        ->when($request->filled('search'), function ($query) use ($request) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('author', 'like', "%{$search}%")
+                    ->orWhere('isbn', 'like', "%{$search}%");
+            });
+        })
+        ->orderBy('title')
+        ->paginate(10)
+        ->withQueryString();
 
         return view('borrowings.create', compact('members', 'books'));
     }

@@ -216,8 +216,8 @@ Aplikasi menggunakan database MySQL dengan beberapa tabel utama:
 ## 👥 Anggota Kelompok
 
 - Muhamad Ali Marwan Hanan | 2410631250058
-- Nasywa Salsabila         | 2410631250022
-- Nabila Indriyani         | 2410631250023
+- Nasywa Salsabila         | 2410631250023
+- Nabila Indriyani         | 2410631250022
 
 ## 📚 Mata Kuliah
 

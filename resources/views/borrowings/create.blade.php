@@ -23,28 +23,55 @@
         </div>
     @endif
 
-    <form action="{{ route('borrowings.store') }}" method="POST">
+    <div class="form-group">
+        <label for="member_id">Anggota Peminjam</label>
+        <select name="member_id" id="member_id"
+                class="form-control" form="borrowing-form" required>
+            <option value="">-- Pilih Anggota --</option>
+            @foreach ($members as $member)
+                <option value="{{ $member->id }}"
+                    {{ old('member_id') == $member->id ? 'selected' : '' }}>
+                    {{ $member->member_code }} - {{ $member->name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="section-heading">
+        <h3>Daftar Buku</h3>
+        <p>Centang buku yang ingin dipinjam, lalu masukkan jumlahnya.</p>
+    </div>
+
+    {{-- Form pencarian GET --}}
+    <form action="{{ route('borrowings.create') }}"
+          method="GET"
+          style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Cari judul, penulis, atau ISBN buku..."
+            value="{{ request('search') }}"
+        >
+
+        <button type="submit" 
+                style="padding: 10px 15px; background: #334155; color: white; border: none; border-radius: 6px;">
+            Cari
+        </button>
+
+        @if (request('search'))
+            <a href="{{ route('borrowings.create') }}">
+            Reset
+            </a>
+        @endif
+    </form>
+
+    {{-- Form peminjaman POST --}}
+    <form action="{{ route('borrowings.store') }}"
+          method="POST"
+          id="borrowing-form">
         @csrf
-
-        <div class="form-group">
-            <label for="member_id">Anggota Peminjam</label>
-
-            <select name="member_id" id="member_id" class="form-control" required>
-                <option value="">-- Pilih Anggota --</option>
-
-                @foreach ($members as $member)
-                    <option value="{{ $member->id }}"
-                        {{ old('member_id') == $member->id ? 'selected' : '' }}>
-                        {{ $member->member_code }} - {{ $member->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <div class="section-heading">
-            <h3>Daftar Buku</h3>
-            <p>Centang buku yang ingin dipinjam, lalu masukkan jumlahnya.</p>
-        </div>
 
         <div class="table-responsive">
             <table class="data-table">
@@ -60,48 +87,32 @@
 
                 <tbody>
                     @forelse ($books as $book)
-                        @php
-                            $isSelected = in_array(
-                                $book->id,
-                                old('selected_books', [])
-                            );
-                        @endphp
-
                         <tr>
                             <td>
-                                <input
-                                    type="checkbox"
-                                    name="selected_books[]"
-                                    value="{{ $book->id }}"
-                                    class="book-checkbox"
-                                    data-book="{{ $book->id }}"
-                                    {{ $isSelected ? 'checked' : '' }}
-                                >
+                                <input type="checkbox"
+                                       class="book-checkbox"
+                                       value="{{ $book->id }}"
+                                       data-book="{{ $book->id }}">
                             </td>
-
                             <td>{{ $book->title }}</td>
                             <td>{{ $book->category->name ?? '-' }}</td>
                             <td>{{ $book->stock }}</td>
-
                             <td>
-                                <input
-                                    type="number"
-                                    name="books[{{ $book->id }}]"
-                                    id="quantity-{{ $book->id }}"
-                                    class="form-control quantity-input"
-                                    min="1"
-                                    max="{{ $book->stock }}"
-                                    value="{{ old('books.' . $book->id, 1) }}"
-                                    data-book="{{ $book->id }}"
-                                    {{ $isSelected ? '' : 'disabled' }}
-                                    style="width:100px;"
-                                >
+                                <input type="number"
+                                       id="quantity-{{ $book->id }}"
+                                       class="form-control quantity-input"
+                                       min="1"
+                                       max="{{ $book->stock }}"
+                                       value="1"
+                                       data-book="{{ $book->id }}"
+                                       disabled
+                                       style="width:100px;">
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="5" class="empty-state">
-                                Tidak ada buku dengan stok tersedia.
+                                Tidak ada buku yang cocok atau stok buku sedang habis.
                             </td>
                         </tr>
                     @endforelse
@@ -109,32 +120,128 @@
             </table>
         </div>
 
+        <div class="pagination-wrapper">
+            {{ $books->links() }}
+        </div>
+
+        <div id="selected-books-container"></div>
+
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">
                 Simpan Peminjaman
             </button>
 
-            <a href="{{ route('borrowings.index') }}" class="btn btn-secondary">
+            <a href="{{ route('borrowings.index') }}"
+                style="margin-left: 10px;">
                 Kembali
             </a>
         </div>
-
     </form>
+
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const storageKey = 'perpustakaan_selected_books';
+    const form = document.getElementById('borrowing-form');
+    const container = document.getElementById('selected-books-container');
+
+    let selectedBooks = {};
+
+    try {
+        selectedBooks = JSON.parse(
+            sessionStorage.getItem(storageKey) || '{}'
+        );
+    } catch (error) {
+        selectedBooks = {};
+    }
+
+    const oldSelected = @json(old('selected_books', []));
+    const oldQuantities = @json(old('books', []));
+
+    oldSelected.forEach(function (id) {
+        if (!selectedBooks[id]) {
+            selectedBooks[id] = oldQuantities[id] || 1;
+        }
+    });
+
+    function saveSelection() {
+        sessionStorage.setItem(storageKey, JSON.stringify(selectedBooks));
+    }
+
     document.querySelectorAll('.book-checkbox').forEach(function (checkbox) {
+
+        const id = checkbox.dataset.book;
+        const quantity = document.getElementById('quantity-' + id);
+
+        if (selectedBooks[id]) {
+            checkbox.checked = true;
+            quantity.disabled = false;
+            quantity.value = selectedBooks[id];
+        }
+
         checkbox.addEventListener('change', function () {
-            const bookId = this.dataset.book;
-            const quantityInput = document.getElementById('quantity-' + bookId);
+            if (this.checked) {
+                quantity.disabled = false;
 
-            quantityInput.disabled = !this.checked;
+                if (Number(quantity.value) < 1) {
+                    quantity.value = 1;
+                }
 
-            if (this.checked && quantityInput.value < 1) {
-                quantityInput.value = 1;
+                selectedBooks[id] = quantity.value;
+            } else {
+                delete selectedBooks[id];
+                quantity.disabled = true;
+            }
+
+            saveSelection();
+        });
+
+        quantity.addEventListener('input', function () {
+            if (checkbox.checked) {
+                selectedBooks[id] = this.value;
+                saveSelection();
             }
         });
     });
+
+    saveSelection();
+
+    form.addEventListener('submit', function (event) {
+
+        if (Object.keys(selectedBooks).length === 0) {
+            event.preventDefault();
+            alert('Pilih minimal satu buku terlebih dahulu.');
+            return;
+        }
+
+        container.innerHTML = '';
+
+        Object.keys(selectedBooks).forEach(function (id) {
+
+            const selectedInput = document.createElement('input');
+            selectedInput.type = 'hidden';
+            selectedInput.name = 'selected_books[]';
+            selectedInput.value = id;
+
+            const quantityInput = document.createElement('input');
+            quantityInput.type = 'hidden';
+            quantityInput.name = 'books[' + id + ']';
+            quantityInput.value = selectedBooks[id];
+
+            container.appendChild(selectedInput);
+            container.appendChild(quantityInput);
+        });
+
+    });
+
+    document.getElementById('cancel-borrowing')
+        .addEventListener('click', function () {
+            sessionStorage.removeItem(storageKey);
+        });
+
+});
 </script>
 
 @endsection
